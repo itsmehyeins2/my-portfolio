@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | ABOUT</title>
+    <style>
+        /* 1. 디자인 일관성 유지 (index.html과 동일) */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-surface: #121212;
+            --olive-point: #808000;
+            --text-main: #e0e0e0;
+            --text-dim: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Pretendard', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 네비게이션 (About 활성화) */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .nav-links a.active {
+            color: var(--olive-point);
+            border-bottom: 2px solid var(--olive-point);
+            padding-bottom: 5px;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 120px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--olive-point);
+            margin-bottom: 3rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* 2. 스킬 게이지 바 섹션 */
+        .skill-section {
+            background: var(--bg-surface);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 80px;
+        }
+
+        .skill-item {
+            margin-bottom: 25px;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .skill-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #222;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .skill-per {
+            width: 0; /* 초기값 0 */
+            height: 100%;
+            background: var(--olive-point);
+            border-radius: 6px;
+            transition: width 1.5s cubic-bezier(0.1, 0.42, 0.41, 1);
+            position: relative;
+        }
+
+        .check-btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 12px 35px;
+            background: transparent;
+            border: 1px solid var(--olive-point);
+            color: var(--olive-point);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .check-btn:hover {
+            background: var(--olive-point);
+            color: white;
+        }
+
+        /* 3. 경력 로드맵 (타임라인) */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--olive-point);
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background: var(--olive-point);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--olive-point);
+        }
+
+        .date {
+            font-size: 0.9rem;
+            color: var(--olive-point);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .content p {
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="works.html">Works</a></li>
+        </ul>
+    </nav>
+
+    <section>
+        <h2>Technical Skills</h2>
+        <div class="skill-section">
+            <div class="skill-item">
+                <div class="skill-info">
+                    <span>AI 활용 능력 (Gemini/ChatGPT/Copilot)</span>
+                    <span class="percent">95%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-per" data-width="95%"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-info">
+                    <span>Office 자동화 (엑셀/PPT)</span>
+                    <span class="percent">90%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-per" data-width="90%"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-info">
+                    <span>데이터 분석 (Python/Tableau)</span>
+                    <span class="percent">80%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-per" data-width="80%"></div>
+                </div>
+            </div>
+
+            <button class="check-btn" onclick="fillSkills()">내 역량 확인하기</button>
+        </div>
+
+        <h2>Career Roadmap</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="date">2025.03 ~ 2026.02</div>
+                <div class="content">
+                    <h3>OO 기업 AI 도입 인턴</h3>
+                    <p>워크플로우 자동화 기여 및 부서 내 AI 툴 활용 프로세스 수립</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="date">2024.08</div>
+                <div class="content">
+                    <h3>제1회 AX(AI 전환) 공모전 최우수상</h3>
+                    <p>AI 기술을 활용한 기업 혁신 아이디어 제안 및 기술 실증 부문 수상</p>
+                </div>
+            </div>
+            </div>
+    </section>
+
+    <script>
+        function fillSkills() {
+            const skillBars = document.querySelectorAll('.skill-per');
+            skillBars.forEach(bar => {
+                const targetWidth = bar.getAttribute('data-width');
+                bar.style.width = targetWidth;
+            });
+        }
+    </script>
+</body>
+</html>
